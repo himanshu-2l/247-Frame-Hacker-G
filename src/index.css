@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  /* HH GOA 2026 Official Brand Colors */
+  --color-hh-green: #1a5c3a;
+  --color-hh-green-dark: #0d3d26;
+  --color-hh-green-light: #2a7a50;
+  --color-hh-yellow: #EDD723;
+  --color-hh-yellow-dim: #c9b71e;
+  --color-hh-pink: #FF2A85;
+  --color-hh-pink-dark: #d91f6e;
+  --color-hh-cream: #F5F0E0;
+  --color-hh-cream-dark: #E8E2CC;
+  --color-hh-dark: #0a2d1a;
+  --color-hh-white: #FFFFFF;
+
+  /* Typography */
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a5c3a;
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* === GRAIN TEXTURE OVERLAY === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px;
+}
+
+/* === HH GOA GREEN GLASS PANELS === */
+.hh-panel {
+  background: rgba(10, 45, 26, 0.65);
+  border: 1.5px solid rgba(237, 215, 35, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.hh-panel-cream {
+  background: #F5F0E0;
+  color: #1a5c3a;
+  border: 1.5px solid rgba(10, 45, 26, 0.2);
+}
+
+/* === HH BRAND BUTTONS === */
+.btn-yellow {
+  background-color: #EDD723;
+  color: #0d3d26;
+  font-weight: 900;
+  border: 2px solid #EDD723;
+  transition: all 0.15s ease;
+}
+
+.btn-yellow:hover {
+  background-color: #c9b71e;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #0d3d26;
+}
+
+.btn-pink {
+  background-color: #FF2A85;
+  color: #FFFFFF;
+  font-weight: 800;
+  border: 2px solid #FF2A85;
+  transition: all 0.15s ease;
+}
+
+.btn-pink:hover {
+  background-color: #d91f6e;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #0d3d26;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #EDD723;
+  font-weight: 700;
+  border: 2px solid #EDD723;
+  transition: all 0.15s ease;
+}
+
+.btn-outline:hover {
+  background-color: #EDD723;
+  color: #0d3d26;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 #0d3d26;
+}
+
+/* === DOTTED PINK BORDER (Notice Board style) === */
+.border-pink-dashed {
+  border: 2px dashed #FF2A85;
+}
+
+/* === TICKER MARQUEE === */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker 20s linear infinite;
+  white-space: nowrap;
+  display: inline-flex;
+}
+
+/* === FLOAT ANIMATION === */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* === PIN ANIMATION === */
+@keyframes pin-wiggle {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.animate-pin {
+  animation: pin-wiggle 3s ease-in-out infinite;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d3d26;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #EDD723;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c9b71e;
+}
+
+/* === RANGE INPUTS === */
+input[type="range"] {
+  cursor: pointer;
+  accent-color: #FF2A85;
+  height: 4px;
+}
+
+/* === TEXT SELECTION === */
+::selection {
+  background: #FF2A85;
+  color: #FFFFFF;
+}
